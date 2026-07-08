@@ -1,0 +1,215 @@
+/* GLOBAL STYLES */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f4f4f9;
+    color: #333;
+    padding: 20px 10px;
+    display: flex;
+    justify-content: center;
+}
+
+.resume-container {
+    background-color: #fff;
+    max-width: 900px;
+    width: 100%;
+    padding: 40px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+a {
+    color: #0284c7;
+    text-decoration: none;
+}
+a:hover {
+    text-decoration: underline;
+}
+
+/* HEADER SECTION */
+.resume-header {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.resume-header h1 {
+    font-size: 2.2rem;
+    color: #111;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.resume-header .subtitle {
+    font-size: 1.1rem;
+    color: #555;
+    margin-bottom: 15px;
+}
+
+.contact-info {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    font-size: 0.9rem;
+    color: #444;
+}
+
+.separator {
+    border: 0;
+    border-top: 2px solid #222;
+    margin: 20px 0;
+}
+
+/* TABLE-LIKE LAYOUT USING CSS GRID */
+.resume-body {
+    display: flex;
+    flex-direction: column;
+}
+
+.row {
+    display: grid;
+    grid-template-columns: 180px 1fr; /* Image jaisa exact 2 column width partition */
+    border-bottom: 1px solid #ccc;
+    padding: 15px 0;
+}
+
+.no-border {
+    border-bottom: none;
+}
+
+.left-col h2 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #111;
+    text-transform: capitalize;
+}
+
+.right-col h3 {
+    font-size: 1.05rem;
+    color: #111;
+    font-weight: 700;
+}
+
+/* SUB COMPONENTS STYLING */
+.role, .level {
+    font-size: 0.95rem;
+    color: #555;
+    margin-top: 2px;
+}
+
+.sub-text {
+    font-size: 0.9rem;
+    color: #666;
+}
+
+.site-link {
+    font-size: 0.85rem;
+    display: inline-block;
+    margin: 4px 0;
+}
+
+.date-location {
+    text-align: right;
+}
+
+.date {
+    font-weight: 700;
+    font-size: 0.95rem;
+}
+
+.location {
+    display: block;
+    font-size: 0.9rem;
+    color: #666;
+}
+
+.bullet-list {
+    margin-top: 10px;
+    padding-left: 20px;
+}
+
+.bullet-list li {
+    font-size: 0.95rem;
+    margin-bottom: 6px;
+    color: #333;
+    line-height: 1.4;
+}
+
+/* INNER GRIDS FOR MULTIPLE CONTENT ITEMS */
+.exp-item {
+    margin-bottom: 20px;
+}
+.exp-item:last-child {
+    margin-bottom: 0;
+}
+
+.exp-header, .flex-between {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+.text-right {
+    text-align: right;
+}
+
+.profiles-grid, .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.multi-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+}
+
+/* RESPONSIVE DESIGN (MEDIA QUERIES) */
+@media (max-width: 768px) {
+    .resume-container {
+        padding: 20px;
+    }
+
+    .row {
+        grid-template-columns: 1fr; /* Mobile par 2 columns vertical ho jayenge */
+        gap: 10px;
+    }
+
+    .left-col {
+        border-bottom: 2px solid #ddd;
+        padding-bottom: 4px;
+        margin-bottom: 5px;
+    }
+
+    .exp-header, .flex-between {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+    }
+
+    .date-location, .text-right {
+        text-align: left;
+    }
+
+    .profiles-grid, .skills-grid, .multi-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+}
+
+.profile-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px; /* Icon aur text ke darmiyan gap */
+}
+
+.profile-item i {
+    font-size: 1.2rem; /* Icon ka size */
+    margin-top: 2px;
+}
